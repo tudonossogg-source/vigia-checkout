@@ -1,0 +1,27 @@
+name: Vigia Obrigado e App
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: vigia-obrigado
+  cancel-in-progress: false
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar navegador
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Checar thanks-app, upsells, app e webhook
+        env:
+          VIGIA_TG_TOKEN: ${{ secrets.VIGIA_TG_TOKEN }}
+          VIGIA_TG_CHAT: ${{ secrets.VIGIA_TG_CHAT }}
+        run: node vigia_obrigado.mjs

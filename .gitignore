@@ -1,3 +1,4 @@
 *.log
 estado.json
 *.plist
+node_modules/
